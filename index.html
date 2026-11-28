@@ -95,7 +95,7 @@ body.ev .ev{display:block}
 <section id="t-about" class="tab">
  <div class="card"><div class="h2">عن التطبيق</div>
  <p>تطبيق مجاني بدون إعلانات ولا حسابات ولا جمع بيانات. يعمل بدون إنترنت بعد أول فتح.</p>
- <p>الصوت: نقرة خفيفة مع كل تسبيحة ونغمة عند الوصول للهدف، ويمكن إيقافه من زر «صوت». وهناك صوت يذكّر بالدعاء للأخ علي: يُسمع عند أول لمسة بعد فتح التطبيق، وأول ضغطة على كل ذكر، وعند إتمام كل دورة، وكل ١٠٠ تسبيحة، ويمكن إيقافه من زر «تذكير بالدعاء». في آيفون: لو مفتاح الرنين على الصامت قد لا يعمل الصوت، فاستخدم الاهتزاز أو شغّل الرنين.</p>
+ <p>الصوت: نقرة خفيفة مع كل تسبيحة ونغمة عند الوصول للهدف، ويمكن إيقافه من زر «صوت». وهناك صوت يذكّر بالدعاء للأخ علي الخطيب: يُسمع عند أول لمسة بعد فتح التطبيق، وأول ضغطة على كل ذكر، وعند إتمام كل دورة، وكل ١٠٠ تسبيحة، ويمكن إيقافه من زر «تذكير بالدعاء». في آيفون: لو مفتاح الرنين على الصامت قد لا يعمل الصوت، فاستخدم الاهتزاز أو شغّل الرنين.</p>
  <p>صدقة جارية عن علي الخطيب. «من دلّ على خير فله مثل أجر فاعله» (رواه مسلم).</p>
  <p>للتثبيت: في أندرويد من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». في آيفون من زر المشاركة اختر «إضافة إلى الشاشة الرئيسية».</p>
  <p class="small">إذا وجدت خطأ في نص ذكر، أبلغنا ليُصحَّح.</p></div>
@@ -137,7 +137,7 @@ function tone(f,t0,d,v,type){if(!AC)return;const o=AC.createOscillator(),g=AC.cr
 function tick(){if(!S.snd)return;unlock();tone(1200,0,0.05,0.18,'triangle');tone(600,0,0.07,0.08,'sine')}
 function chime(){if(!S.snd)return;unlock();tone(784,0,0.45,0.2);tone(1047,0.16,0.45,0.2);tone(1319,0.32,0.8,0.2)}
 // reminder voice: recorded Arabic audio (voice.js), TTS only as fallback
-const VOICE_TEXT='لا تنسوا أخاكم علي من الدعاء';
+const VOICE_TEXT='لا تنسوا أخاكم علي الخطيب من الدعاء';
 let VA=null,lastVoice=0,voiceSeen=false;
 function speakFallback(){try{const u=new SpeechSynthesisUtterance(VOICE_TEXT);u.lang='ar-SA';const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));if(vs.length)u.voice=vs[0];u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function playVoice(force,delay){
