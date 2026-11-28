@@ -95,7 +95,7 @@ body.ev .ev{display:block}
 <section id="t-about" class="tab">
  <div class="card"><div class="h2">عن التطبيق</div>
  <p>تطبيق مجاني بدون إعلانات ولا حسابات ولا جمع بيانات. يعمل بدون إنترنت بعد أول فتح.</p>
- <p>الصوت: نقرة خفيفة مع كل تسبيحة ونغمة عند الوصول للهدف، ويمكن إيقافه من زر «صوت». وهناك صوت يذكّر بالدعاء للأخ أحمد البرلسي: يُسمع عند أول لمسة بعد فتح التطبيق، وعند إتمام كل دورة، وكل ١٠٠ تسبيحة، ويمكن إيقافه من زر «تذكير بالدعاء». في آيفون: لو مفتاح الرنين على الصامت قد لا يعمل الصوت، فاستخدم الاهتزاز أو شغّل الرنين.</p>
+ <p>الصوت: نقرة خفيفة مع كل تسبيحة ونغمة عند الوصول للهدف، ويمكن إيقافه من زر «صوت». وهناك صوت يذكّر بالدعاء للأخ علي: يُسمع عند أول لمسة بعد فتح التطبيق، وأول ضغطة على كل ذكر، وعند إتمام كل دورة، وكل ١٠٠ تسبيحة، ويمكن إيقافه من زر «تذكير بالدعاء». في آيفون: لو مفتاح الرنين على الصامت قد لا يعمل الصوت، فاستخدم الاهتزاز أو شغّل الرنين.</p>
  <p>صدقة جارية عن د. أحمد السيد البرلسي. «من دلّ على خير فله مثل أجر فاعله» (رواه مسلم).</p>
  <p>للتثبيت: في أندرويد من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». في آيفون من زر المشاركة اختر «إضافة إلى الشاشة الرئيسية».</p>
  <p class="small">إذا وجدت خطأ في نص ذكر، أبلغنا ليُصحَّح.</p></div>
@@ -137,7 +137,7 @@ function tone(f,t0,d,v,type){if(!AC)return;const o=AC.createOscillator(),g=AC.cr
 function tick(){if(!S.snd)return;unlock();tone(1200,0,0.05,0.18,'triangle');tone(600,0,0.07,0.08,'sine')}
 function chime(){if(!S.snd)return;unlock();tone(784,0,0.45,0.2);tone(1047,0.16,0.45,0.2);tone(1319,0.32,0.8,0.2)}
 // reminder voice: recorded Arabic audio (voice.js), TTS only as fallback
-const VOICE_TEXT='لا تنسوا أخاكم أحمد البرلسي من الدعاء';
+const VOICE_TEXT='لا تنسوا أخاكم علي من الدعاء';
 let VA=null,lastVoice=0,voiceSeen=false;
 function speakFallback(){try{const u=new SpeechSynthesisUtterance(VOICE_TEXT);u.lang='ar-SA';const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));if(vs.length)u.voice=vs[0];u.rate=0.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function playVoice(force,delay){
@@ -149,12 +149,14 @@ function playVoice(force,delay){
   }catch(e){speakFallback()}
  },delay||0);
 }
+// play the reminder on the first press of each dhikr (once per day)
+function voiceFirst(k){const v=LS.get('vf',{d:day(),k:{}});if(v.d!==day()){v.d=day();v.k={}}if(v.k[k])return;v.k[k]=1;LS.set('vf',v);if(VA&&!VA.paused&&!VA.ended)return;playVoice(true,0)}
 function voiceOnFirstTouch(){if(voiceSeen)return;voiceSeen=true;playVoice(true,0)}
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,function h(e){voiceOnFirstTouch();document.removeEventListener(ev,h)},{passive:true}));
 const buzz=p=>{if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
 $('#tap').addEventListener('click',()=>{
  if(S.dayKey!==day()){S.dayKey=day();S.today=0;S.rounds=0}
- S.count++;S.today++;S.all++;
+ voiceFirst('tb'+S.i);S.count++;S.today++;S.all++;
  if(S.count>=S.target){S.rounds++;S.count=0;buzz([200,80,200]);chime();playVoice(true,1000)}else{buzz(25);tick();if(S.today%100===0)playVoice(false,400)}
  save();render();
 });
@@ -182,7 +184,7 @@ function mk(list,box,evening,key){
   const lab=document.createElement('span');lab.className='small';lab.textContent=z.n>1?('التكرار: '+AR(z.n)+' مرة'):'مرة واحدة';
   const b=document.createElement('button');b.className='zc';
   const upd=()=>{const c=prog.c[id]||0;b.textContent=c>=z.n?'تم ✓':AR(c)+' من '+AR(z.n);b.classList.toggle('done',c>=z.n)};
-  b.onclick=()=>{let c=prog.c[id]||0;c=c>=z.n?0:c+1;prog.c[id]=c;LS.set(key,prog);upd();if(c>=z.n&&S.vib&&navigator.vibrate)navigator.vibrate(60);if(c>=z.n)chime();else tick()};
+  b.onclick=()=>{voiceFirst(key+':'+id);let c=prog.c[id]||0;c=c>=z.n?0:c+1;prog.c[id]=c;LS.set(key,prog);upd();if(c>=z.n&&S.vib&&navigator.vibrate)navigator.vibrate(60);if(c>=z.n)chime();else tick()};
   upd();m.appendChild(lab);m.appendChild(b);el.appendChild(m);box.appendChild(el);
  });
 }
